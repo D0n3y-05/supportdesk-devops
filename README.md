@@ -88,3 +88,33 @@ It does not verify database connectivity or ticket functionality.
 
 Stop the server with Ctrl+C in its terminal.
 This development server is for local testing only.
+
+
+## Automated tests
+
+From the repository root, with the virtual environment activated,
+install the development dependencies:
+
+```bash
+python -m pip install -r requirements-dev.txt
+```
+
+Run the tests:
+
+```bash
+python -m pytest -v
+```
+
+The tests verify that GET /health:
+
+- Returns HTTP 200.
+- Returns the JSON body {"status": "ok"}.
+
+Flask's test client runs requests inside Python, so a running server
+is not required. These tests do not verify network connectivity.
+
+During local validation, temporarily changing the expected status
+to 503 caused the status test to fail. Restoring the expectation
+to 200 returned the suite to two passing tests.
+
+
