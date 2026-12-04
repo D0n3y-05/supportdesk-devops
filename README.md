@@ -39,4 +39,52 @@ These are planned goals, not completed features.
 - Verified Git, VS Code, and Docker installation.
 - Successfully downloaded and ran a test container.
 - Cloned the GitHub repository locally.
-- Application development and AWS deployment have not started.
+- Implemented GET /health and manually verified its HTTP 200 JSON response
+- Verified that an undefined route returns HTTP 404.
+- AWS deployment has not started.
+
+
+## Run locally — Windows with Git Bash
+
+Prerequisites: Python 3.11 and Git.
+
+From the repository's root directory, create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+source .venv/Scripts/activate
+```
+
+Install the recorded dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Start the local development server:
+
+```bash
+python -m flask --app app run --host 127.0.0.1 --port 5000
+```
+
+Keep that terminal open. In a second terminal, check the health endpoint:
+
+```bash
+curl -i http://127.0.0.1:5000/health
+```
+
+Expected: HTTP 200 with the JSON body `{"status":"ok"}`.
+
+Check an undefined route:
+
+```bash
+curl -i http://127.0.0.1:5000/does-not-exist
+```
+
+Expected: HTTP 404.
+
+The health endpoint checks application responsiveness only.
+It does not verify database connectivity or ticket functionality.
+
+Stop the server with Ctrl+C in its terminal.
+This development server is for local testing only.
